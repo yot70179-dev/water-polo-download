@@ -2,7 +2,7 @@
 
 A water polo game for Windows, Android, iPhone and the browser: career, leagues, cups, colleges, situations, training and quick matches. Hebrew or English.
 
-**Play in the browser:** https://yot70179-dev.github.io/water-polo-download/ (computer recommended, about 400 MB on the first visit)
+**Play in the browser:** https://yot70179-dev.github.io/water-polo-download/ (first visit: about 400 MB on a computer, 200 MB on a phone)
 
 **Download:** [Windows](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Windows.zip) · [Android](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Android.apk) · [iPhone and iPad](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_iPhone.ipa)
 
