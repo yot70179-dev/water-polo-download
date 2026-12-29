@@ -96,6 +96,7 @@ body {
 	</head>
 	<body>
 <div id="load" style="position:fixed;left:0;right:0;bottom:4%;text-align:center;color:#fff;font:18px sans-serif;z-index:5" dir="rtl"></div>
+<div id="net" style="position:fixed;left:0;right:0;bottom:10%;text-align:center;color:#ffd257;font:16px sans-serif;z-index:5" dir="rtl"></div>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
@@ -114,29 +115,39 @@ body {
 /* the game data is kept in parts: they are joined while they arrive, and stay in the browser for the next visit */
 (function () {
 	const UA = navigator.userAgent, PHONE = /[?&]phone/.test(location.search) || (!/[?&]full/.test(location.search) && (/Android|iPhone|iPad|iPod|Mobile/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1)));
-	const P = PHONE ? ["phone.00.bin", "phone.01.bin", "phone.02.bin"] : ["data.00.bin", "data.01.bin", "data.02.bin", "data.03.bin"], SIZE = PHONE ? 196873776 : 367861364, V = PHONE ? "wp17b-phone-" : "wp17b-"; window.WP_SIZE = SIZE;
-	try { caches.keys().then(K => K.forEach(k => { if (k.startsWith("wp") && k !== V + "data") caches.delete(k); })); } catch (e) {}
+	const COUNT = PHONE ? 10 : 18, SIZE = PHONE ? 196873776 : 367861364, PART = 20971520, V = "wp17c-" + (PHONE ? "phone" : "full"); window.WP_SIZE = SIZE;
+	const name = i => (PHONE ? "phone." : "data.") + String(i).padStart(2, "0") + ".bin", sizeOf = i => Math.min(PART, SIZE - i * PART), real = window.fetch.bind(window), wait = ms => new Promise(f => setTimeout(f, ms));
+	const note = t => { const e = document.getElementById("net"); if (e) e.textContent = t; };
+	try { caches.keys().then(K => K.forEach(k => { if (k.startsWith("wp") && k !== V) caches.delete(k); })); } catch (e) {}
 	if (PHONE) document.addEventListener("touchend", function () {                    // the first touch: whole screen, lying down
 		const d = document.documentElement; if (document.fullscreenElement || !d.requestFullscreen) return;
 		d.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {});
 	});
-	const real = window.fetch.bind(window);
-	async function part(n) {
-		let c = null; try { c = await caches.open(V + "data"); const h = await c.match(n); if (h) return h; } catch (e) {}
-		for (let i = 0; ; i++) {
-			try { const r = await real(n); if (!r.ok) throw new Error(n + " " + r.status); if (c) { try { await c.put(n, r.clone()); } catch (e) {} } return r; }
-			catch (e) { if (i > 3) throw e; await new Promise(f => setTimeout(f, 1500 * (i + 1))); }
+	async function open_() { try { return await caches.open(V); } catch (e) { return null; } }
+	async function* part(i, c) {                                                       // the bytes of one part. A broken or silent line is tried again from the byte where it stopped
+		const n = name(i), all = sizeOf(i); let done = 0, tries = 0;
+		if (c) { try { const h = await c.match(n); if (h) { const b = new Uint8Array(await h.arrayBuffer()); if (b.length === all) { yield b; return; } await c.delete(n); } } catch (e) {} }
+		const keep = [];
+		while (done < all) {
+			const stop = new AbortController(); let timer = setTimeout(() => stop.abort(), 25000);
+			try {
+				const r = await real(n + "?v=" + V, { signal: stop.signal }); if (!r.ok) throw new Error("HTTP " + r.status);
+				const rd = r.body.getReader(); let at = 0;
+				for (;;) {
+					const x = await rd.read(); if (x.done) break; clearTimeout(timer); timer = setTimeout(() => stop.abort(), 25000);
+					const from = Math.max(0, done - at); at += x.value.length;
+					if (from < x.value.length) { const b = x.value.subarray(from); done += b.length; keep.push(b.slice()); note(""); yield b; tries = 0; }
+				}
+				if (done < all) throw new Error("short");
+			} catch (e) { clearTimeout(timer); if (++tries > 12) throw e; note("החיבור נקטע, ממשיכים לנסות..."); await wait(Math.min(1000 * tries, 6000)); }
+			clearTimeout(timer);
 		}
+		if (c) { try { await c.put(n, new Response(new Blob(keep))); } catch (e) {} }
 	}
+	async function* bytes() { const c = await open_(); for (let i = 0; i < COUNT; i++) yield* part(i, c); }
 	window.fetch = function (u, o) {
 		if (!String(u.url || u).split("?")[0].endsWith("index.pck")) return real(u, o);
-		let i = 0, rd = null;
-		const body = new ReadableStream({ async pull(k) {
-			for (;;) {
-				if (!rd) { if (i >= P.length) { k.close(); return; } rd = (await part(P[i++])).body.getReader(); }
-				const x = await rd.read(); if (x.done) { rd = null; continue; } k.enqueue(x.value); return;
-			}
-		} });
+		const g = bytes(); const body = new ReadableStream({ async pull(k) { try { const x = await g.next(); if (x.done) k.close(); else k.enqueue(x.value); } catch (e) { note("אין חיבור לאינטרנט. רעננו את הדף, וההורדה תמשיך מאותו מקום"); k.error(e); } } });
 		return Promise.resolve(new Response(body, { status: 200, headers: { "Content-Type": "application/octet-stream", "Content-Length": String(SIZE) } }));
 	};
 	try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
@@ -235,7 +246,7 @@ const engine = new Engine(GODOT_CONFIG);
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
-			document.getElementById('load').textContent = total > 0 && current < total ? 'טוען את המשחק: ' + Math.round(current / 1e6) + ' מתוך ' + Math.round(total / 1e6) + ' MB. בפעם הבאה זה מהיר' : '';
+			document.getElementById('load').textContent = !(total > 0) ? '' : current < total ? 'טוען את המשחק: ' + Math.floor(100 * current / total) + '%   (' + Math.round(current / 1e6) + ' מתוך ' + Math.round(total / 1e6) + ' MB). בפעם הבאה זה מהיר' : 'פותח את המשחק...';
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
@@ -245,6 +256,7 @@ const engine = new Engine(GODOT_CONFIG);
 				}
 			},
 		}).then(() => {
+			document.getElementById('load').textContent = '';
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
