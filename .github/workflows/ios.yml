@@ -5,7 +5,7 @@ on:
     branches: [ios-build]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   ipa:
     runs-on: macos-15
@@ -23,3 +23,10 @@ jobs:
           mkdir Payload && cp -R "$APP" Payload/ && zip -qry ../WaterPolo_iPhone.ipa Payload && ls -la ../WaterPolo_iPhone.ipa
       - uses: actions/upload-artifact@v4
         with: { name: WaterPolo_iPhone, path: WaterPolo_iPhone.ipa, compression-level: 0 }
+      - uses: actions/checkout@v4
+        with: { ref: main, lfs: false, path: site }
+      - name: Put the file next to the other downloads
+        run: |
+          cd site && git lfs install --local --skip-smudge && cp ../WaterPolo_iPhone.ipa . && shasum -a 256 WaterPolo_iPhone.ipa
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add WaterPolo_iPhone.ipa && git commit -m "Add the iPhone build" && git push origin main
