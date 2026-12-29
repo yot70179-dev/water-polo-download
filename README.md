@@ -1,0 +1,49 @@
+# Water Polo
+
+A water polo game for Windows and Android: career, leagues, cups, colleges, training and quick matches. Hebrew or English.
+
+**Download:** [Windows](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Windows.zip) · [Android](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Android.apk)
+
+- `WaterPolo_Windows.zip`: extract every file into one folder and run `WaterPolo.exe`. If SmartScreen warns you, choose "More info", then "Run anyway". The file is not commercially signed.
+- `WaterPolo_Android.apk`: open it on the phone and allow installing from this source.
+
+| Action | PlayStation 5 | Xbox | Keyboard | Second set |
+|---|---|---|---|---|
+| Swim | L stick | L stick | W A S D | arrows |
+| Sprint | R2 | RT | Shift | E |
+| Pass, call for the ball / hold: stay in front of the attacker | Cross | A | K | Z, right mouse |
+| Shoot, hold for power and height | Circle | B | Space | X, left mouse |
+| Tackle for the ball (defence) | Circle | B | J | C |
+| Lob | Square | X | L | V |
+| Block with the arm (defence) | Square | X | Space | X, left mouse |
+| Pass into space / goalkeeper out (hold, defence) | Triangle | Y | I | |
+| Send a team mate forward / switch player | L1 | LB | Q | |
+| Skip shot (hold and shoot) / second defender | R1 | RB | O | |
+| Protect the ball | L2 | LT | Ctrl | |
+| Move past the defender / choose a defender by direction | R stick | R stick | F + direction | |
+| Attack plan, defence plan | D-pad up, down | same | T, G | |
+| Pause | Options | Start | Esc | |
+
+**Aiming:** near the goal a green target shows where the ball will go. Hold shoot, move the target with the direction keys, and let go. A longer hold means a faster and higher ball; a red target means it will miss.
+
+### Moves and shots
+
+| Move | PlayStation 5 | Keyboard | Best when |
+|---|---|---|---|
+| Spin | R stick to the goal | direction to the goal + F | the defender leans on you |
+| Side step | R stick sideways | direction sideways + F | the defender is in front of you |
+| Pull back | R stick away from the goal | direction backwards + F | the defender rushes at you |
+| Fake shot | press R stick, or Circle then Cross | F, or Space then K | the goalkeeper moves early |
+| Power shot | Circle | Space | you have time |
+| Side arm | Circle + Triangle | Space + I | an arm is up in front of you |
+| Skip shot | Circle + R1 | Space + O | the goalkeeper is high |
+| Lob | Square | L | the goalkeeper is far out |
+| Quick shot from the water | R2 + short Circle | Shift + short Space | the goalkeeper is not ready |
+| Screw shot | Circle + L2 | Space + Ctrl | a defender is on your back |
+| Backhand | Circle with your back to the goal | Space with your back to the goal | you are the centre forward |
+
+On a phone: the button **Move** with a direction on the stick. The same list is in the game under Settings > Moves and shots.
+
+F11 changes between full screen and window. Every key can be changed in Settings. If the game is slow, choose a lighter picture under Settings > Graphics.
+
+Club names and logos belong to the clubs. Credits: Godot engine (MIT), body and skin MakeHuman (CC0), font Rubik (OFL), English commentator voice Piper en_GB / OpenSLR 83 (CC BY-SA 4.0), Hebrew commentator voice Piper Thorsten (CC0).
