@@ -116,7 +116,7 @@ body {
 /* the game data is kept in parts: they are joined while they arrive, and stay in the browser for the next visit */
 (function () {
 	const UA = navigator.userAgent, PHONE = /[?&]phone/.test(location.search) || (!/[?&]full/.test(location.search) && (/Android|iPhone|iPad|iPod|Mobile/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1)));
-	const COUNT = PHONE ? 10 : 18, SIZE = PHONE ? 197877052 : 368864656, PART = 20971520, V = "wp20-" + (PHONE ? "phone" : "full"); window.WP_SIZE = SIZE;
+	const COUNT = PHONE ? 10 : 18, SIZE = PHONE ? 203331172 : 374318776, PART = 20971520, V = "wp21-" + (PHONE ? "phone" : "full"); window.WP_SIZE = SIZE;
 	const name = i => (PHONE ? "phone." : "data.") + String(i).padStart(2, "0") + ".bin", sizeOf = i => Math.min(PART, SIZE - i * PART), real = window.fetch.bind(window), wait = ms => new Promise(f => setTimeout(f, ms));
 	const note = t => { const e = document.getElementById("net"); if (e) e.textContent = t; };
 	try { caches.keys().then(K => K.forEach(k => { if (k.startsWith("wp") && k !== V) caches.delete(k); })); } catch (e) {}
