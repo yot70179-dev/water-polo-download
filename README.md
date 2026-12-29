@@ -42,6 +42,8 @@ A water polo game for Windows and Android: career, leagues, cups, colleges, trai
 | Screw shot | Circle + L2 | Space + Ctrl | a defender is on your back |
 | Backhand | Circle with your back to the goal | Space with your back to the goal | you are the centre forward |
 
+**Practise them:** Training > School of moves shows a card with every move and its keys.
+
 On a phone: the button **Move** with a direction on the stick. The same list is in the game under Settings > Moves and shots.
 
 F11 changes between full screen and window. Every key can be changed in Settings. If the game is slow, choose a lighter picture under Settings > Graphics.
