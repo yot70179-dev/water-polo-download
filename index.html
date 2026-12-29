@@ -113,7 +113,14 @@ body {
 		<script>
 /* the game data is kept in parts: they are joined while they arrive, and stay in the browser for the next visit */
 (function () {
-	const P = ["data.00.bin", "data.01.bin", "data.02.bin", "data.03.bin"], SIZE = 367861364, V = "wp17-", real = window.fetch.bind(window);
+	const UA = navigator.userAgent, PHONE = /[?&]phone/.test(location.search) || (!/[?&]full/.test(location.search) && (/Android|iPhone|iPad|iPod|Mobile/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1)));
+	const P = PHONE ? ["phone.00.bin", "phone.01.bin", "phone.02.bin"] : ["data.00.bin", "data.01.bin", "data.02.bin", "data.03.bin"], SIZE = PHONE ? 196873776 : 367861364, V = PHONE ? "wp17b-phone-" : "wp17b-"; window.WP_SIZE = SIZE;
+	try { caches.keys().then(K => K.forEach(k => { if (k.startsWith("wp") && k !== V + "data") caches.delete(k); })); } catch (e) {}
+	if (PHONE) document.addEventListener("touchend", function () {                    // the first touch: whole screen, lying down
+		const d = document.documentElement; if (document.fullscreenElement || !d.requestFullscreen) return;
+		d.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {});
+	});
+	const real = window.fetch.bind(window);
 	async function part(n) {
 		let c = null; try { c = await caches.open(V + "data"); const h = await c.match(n); if (h) return h; } catch (e) {}
 		for (let i = 0; ; i++) {
@@ -139,6 +146,7 @@ body {
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":367861364,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+GODOT_CONFIG.fileSizes['index.pck'] = window.WP_SIZE;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
