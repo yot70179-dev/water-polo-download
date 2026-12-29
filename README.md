@@ -31,6 +31,8 @@ A water polo game for Windows, Android, iPhone and the browser: career with a li
 
 **Aiming:** near the goal a green target shows where the ball will go. Hold shoot, move the target with the direction keys, and let go. A longer hold means a faster and higher ball; a red target means it will miss.
 
+**Stealing:** the ring round the man with the ball shows how open the ball is. Red: his body is in the way. Green: press the steal key, the ball is yours most of the time. The same key catches a pass that goes by close to you.
+
 ### Moves and shots
 
 | Move | PlayStation 5 | Keyboard | Best when |
