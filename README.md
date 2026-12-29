@@ -1,6 +1,8 @@
 # Water Polo
 
-A water polo game for Windows, Android and iPhone: career, leagues, cups, colleges, training and quick matches. Hebrew or English.
+A water polo game for Windows, Android, iPhone and the browser: career, leagues, cups, colleges, situations, training and quick matches. Hebrew or English.
+
+**Play in the browser:** https://yot70179-dev.github.io/water-polo-download/ (computer recommended, about 400 MB on the first visit)
 
 **Download:** [Windows](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Windows.zip) · [Android](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Android.apk) · [iPhone and iPad](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_iPhone.ipa)
 
@@ -23,6 +25,8 @@ A water polo game for Windows, Android and iPhone: career, leagues, cups, colleg
 | Protect the ball | L2 | LT | Ctrl | |
 | Move past the defender / choose a defender by direction | R stick | R stick | F + direction | |
 | Attack plan, defence plan | D-pad up, down | same | T, G | |
+| Set play (your men swim, look for the free one) | D-pad right | same | R | |
+| Formation: 3-3, 4-2, arc | D-pad left | same | Y | |
 | Pause | Options | Start | Esc | |
 
 **Aiming:** near the goal a green target shows where the ball will go. Hold shoot, move the target with the direction keys, and let go. A longer hold means a faster and higher ball; a red target means it will miss.
@@ -51,6 +55,8 @@ A water polo game for Windows, Android and iPhone: career, leagues, cups, colleg
 - **Shoot:** hold for power, choose the corner with the stick, let go. Slide from Shoot to a neighbour before letting go: side arm, skip, screw or fake.
 - **Move:** drag it in a direction to pass the defender, tap it for a fake shot.
 - **Sprint:** slide on to Shoot for a quick shot from the water.
+- **Play:** calls a set play. The game names the man to look for. The formation is on the pause page.
+- **Block (defence):** slide it to the side to dive, at the shooter for both hands, back to your goal for a low arm.
 - **Switch:** drag it towards the player you want.
 - Settings > Buttons chooses automatic, buttons on the screen, or keyboard and controller. The size can be changed too.
  The same list is in the game under Settings > Moves and shots.
