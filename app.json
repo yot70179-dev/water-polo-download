@@ -1,0 +1,1 @@
+{"name": "Water Polo", "short_name": "Water Polo", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#061426", "theme_color": "#061426", "icons": [{"src": "index.icon.png", "sizes": "any", "type": "image/png"}]}

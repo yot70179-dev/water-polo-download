@@ -93,7 +93,8 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-	</head>
+	<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Water Polo"><link rel="manifest" href="app.json">
+</head>
 	<body>
 <div id="load" style="position:fixed;left:0;right:0;bottom:4%;text-align:center;color:#fff;font:18px sans-serif;z-index:5" dir="rtl"></div>
 <div id="net" style="position:fixed;left:0;right:0;bottom:10%;text-align:center;color:#ffd257;font:16px sans-serif;z-index:5" dir="rtl"></div>
@@ -115,7 +116,7 @@ body {
 /* the game data is kept in parts: they are joined while they arrive, and stay in the browser for the next visit */
 (function () {
 	const UA = navigator.userAgent, PHONE = /[?&]phone/.test(location.search) || (!/[?&]full/.test(location.search) && (/Android|iPhone|iPad|iPod|Mobile/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1)));
-	const COUNT = PHONE ? 10 : 18, SIZE = PHONE ? 196873776 : 367861364, PART = 20971520, V = "wp17c-" + (PHONE ? "phone" : "full"); window.WP_SIZE = SIZE;
+	const COUNT = PHONE ? 10 : 18, SIZE = PHONE ? 197871196 : 368858800, PART = 20971520, V = "wp18-" + (PHONE ? "phone" : "full"); window.WP_SIZE = SIZE;
 	const name = i => (PHONE ? "phone." : "data.") + String(i).padStart(2, "0") + ".bin", sizeOf = i => Math.min(PART, SIZE - i * PART), real = window.fetch.bind(window), wait = ms => new Promise(f => setTimeout(f, ms));
 	const note = t => { const e = document.getElementById("net"); if (e) e.textContent = t; };
 	try { caches.keys().then(K => K.forEach(k => { if (k.startsWith("wp") && k !== V) caches.delete(k); })); } catch (e) {}
