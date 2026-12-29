@@ -1,11 +1,12 @@
 # Water Polo
 
-A water polo game for Windows and Android: career, leagues, cups, colleges, training and quick matches. Hebrew or English.
+A water polo game for Windows, Android and iPhone: career, leagues, cups, colleges, training and quick matches. Hebrew or English.
 
-**Download:** [Windows](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Windows.zip) · [Android](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Android.apk)
+**Download:** [Windows](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Windows.zip) · [Android](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_Android.apk) · [iPhone and iPad](https://github.com/yot70179-dev/water-polo-download/raw/main/WaterPolo_iPhone.ipa)
 
 - `WaterPolo_Windows.zip`: extract every file into one folder and run `WaterPolo.exe`. If SmartScreen warns you, choose "More info", then "Run anyway". The file is not commercially signed.
 - `WaterPolo_Android.apk`: open it on the phone and allow installing from this source.
+- `WaterPolo_iPhone.ipa`: not signed by Apple, so it can not be opened directly on the phone. Install it from a computer with a signing tool such as [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) and your own Apple account. With a free account it has to be renewed every 7 days. iOS 14 or later.
 
 | Action | PlayStation 5 | Xbox | Keyboard | Second set |
 |---|---|---|---|---|
