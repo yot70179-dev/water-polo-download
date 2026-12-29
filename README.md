@@ -44,7 +44,15 @@ A water polo game for Windows and Android: career, leagues, cups, colleges, trai
 
 **Practise them:** Training > School of moves shows a card with every move and its keys.
 
-On a phone: the button **Move** with a direction on the stick. The same list is in the game under Settings > Moves and shots.
+### Phone and tablet
+
+- Left thumb: the stick. Right thumb: the buttons.
+- **Shoot:** hold for power, choose the corner with the stick, let go. Slide from Shoot to a neighbour before letting go: side arm, skip, screw or fake.
+- **Move:** drag it in a direction to pass the defender, tap it for a fake shot.
+- **Sprint:** slide on to Shoot for a quick shot from the water.
+- **Switch:** drag it towards the player you want.
+- Settings > Buttons chooses automatic, buttons on the screen, or keyboard and controller. The size can be changed too.
+ The same list is in the game under Settings > Moves and shots.
 
 F11 changes between full screen and window. Every key can be changed in Settings. If the game is slow, choose a lighter picture under Settings > Graphics.
 

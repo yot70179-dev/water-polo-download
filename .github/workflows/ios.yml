@@ -1,0 +1,25 @@
+name: iPhone build
+# Compiles the exported Xcode project into an unsigned WaterPolo_iPhone.ipa
+on:
+  push:
+    branches: [ios-build]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: ios-build, lfs: true }
+      - name: Compile
+        run: |
+          set -o pipefail
+          mkdir x && unzip -q ios_project.zip -d x && cd x
+          xcodebuild -version
+          xcodebuild -project WaterPolo.xcodeproj -scheme WaterPolo -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -60
+          APP=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); ls -la "$APP"; file "$APP/WaterPolo"; plutil -p "$APP/Info.plist" | head -40
+          mkdir Payload && cp -R "$APP" Payload/ && zip -qry ../WaterPolo_iPhone.ipa Payload && ls -la ../WaterPolo_iPhone.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: WaterPolo_iPhone, path: WaterPolo_iPhone.ipa, compression-level: 0 }
