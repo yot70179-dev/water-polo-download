@@ -1,6 +1,6 @@
 # Water Polo
 
-A water polo game for Windows, Android, iPhone and the browser: career with a life outside the pool, World Cup, 146 teams, leagues, cups, colleges, situations, training and quick matches. Hebrew or English.
+A water polo game for Windows, Android, iPhone and the browser: career with a life outside the pool, World Cup, 176 teams, the 11 pools of the Israeli clubs, leagues, cups, colleges, situations, training and quick matches. Hebrew or English.
 
 **Play in the browser:** https://yot70179-dev.github.io/water-polo-download/ (first visit: about 400 MB on a computer, 200 MB on a phone)
 
